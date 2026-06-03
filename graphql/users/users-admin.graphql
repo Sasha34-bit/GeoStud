@@ -1,0 +1,24 @@
+query AdminListUsers($limit: Int!, $offset: Int!) {
+  getUsers(limit: $limit, offset: $offset) {
+    id
+    login
+    name
+    role
+    isAdmin
+    lastLocationLat
+    lastLocationLon
+    lastLocationAt
+  }
+}
+
+mutation AdminDeleteCourier($courierId: UUID!) {
+  adminDeleteCourier(courierId: $courierId) {
+    value
+  }
+}
+
+mutation AdminUpdateUserRole($userId: UUID!, $role: UserRole!) {
+  adminUpdateUserRole(userId: $userId, role: $role) {
+    __typename
+  }
+}

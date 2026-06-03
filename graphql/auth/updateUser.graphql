@@ -1,0 +1,11 @@
+mutation UpdateUser($user: UpdateUserInput!) {
+  updateUser(user: $user) {
+    __typename
+    ... on ErrorNotFound {
+      a
+    }
+    ... on ErrorUnauthorized {
+      a
+    }
+  }
+}

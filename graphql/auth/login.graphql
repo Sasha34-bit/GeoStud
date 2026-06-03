@@ -1,0 +1,11 @@
+mutation Login($login: String!, $password: String!) {
+  login(login: $login, password: $password) {
+    __typename
+    ... on ErrorNotFound {
+      a
+    }
+    ... on ErrorUnauthorized {
+      a
+    }
+  }
+}

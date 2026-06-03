@@ -1,0 +1,8 @@
+mutation UpdateMyLocation($location: UpdateLocationInput!) {
+  updateMyLocation(location: $location) {
+    id
+    lastLocationLat
+    lastLocationLon
+    lastLocationAt
+  }
+}

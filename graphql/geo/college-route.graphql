@@ -1,0 +1,11 @@
+query GetCollegeRoute($points: [GeoPointIn!]!) {
+  geoRoute(points: $points) {
+    distanceMeters
+    durationSeconds
+    polyline
+    legs {
+      distanceMeters
+      durationSeconds
+    }
+  }
+}

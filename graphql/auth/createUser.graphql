@@ -1,0 +1,8 @@
+mutation CreateUser($user: UserInput!) {
+  createUser(user: $user) {
+    __typename
+    ... on ErrorNotFound {
+      a
+    }
+  }
+}

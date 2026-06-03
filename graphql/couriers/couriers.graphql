@@ -1,0 +1,25 @@
+query GetCouriersMap {
+  getCouriersMap {
+    courierId
+    lat
+    lon
+    at
+    isOnline
+    accuracy
+    speed
+    bearing
+  }
+}
+
+subscription OnCouriersLocation {
+  onCouriersLocation {
+    courierId
+    lat
+    lon
+    at
+    isOnline
+    accuracy
+    speed
+    bearing
+  }
+}

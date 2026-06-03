@@ -1,0 +1,57 @@
+fragment StudentGroupFields on StudentGroup {
+  id
+  name
+  managers {
+    id
+    login
+    name
+    role
+    isAdmin
+  }
+  students {
+    id
+    login
+    name
+    role
+    isAdmin
+    lastLocationLat
+    lastLocationLon
+    lastLocationAt
+  }
+}
+
+query GetStudentGroups {
+  getStudentGroups {
+    ...StudentGroupFields
+  }
+}
+
+mutation CreateStudentGroup($name: String!) {
+  createStudentGroup(name: $name) {
+    ...StudentGroupFields
+  }
+}
+
+mutation AddStudentToGroup($groupId: UUID!, $userId: UUID!) {
+  addStudentToGroup(groupId: $groupId, userId: $userId) {
+    ...StudentGroupFields
+  }
+}
+
+mutation RemoveStudentFromGroup($groupId: UUID!, $userId: UUID!) {
+  removeStudentFromGroup(groupId: $groupId, userId: $userId) {
+    ...StudentGroupFields
+  }
+}
+
+mutation AddManagerToGroup($groupId: UUID!, $userId: UUID!) {
+  addManagerToGroup(groupId: $groupId, userId: $userId) {
+    ...StudentGroupFields
+  }
+}
+
+mutation RemoveManagerFromGroup($groupId: UUID!, $userId: UUID!) {
+  removeManagerFromGroup(groupId: $groupId, userId: $userId) {
+    ...StudentGroupFields
+  }
+}

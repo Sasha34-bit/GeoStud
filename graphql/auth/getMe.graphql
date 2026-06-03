@@ -1,0 +1,11 @@
+query GetMe {
+  getMe {
+    id
+    name
+    role
+    isAdmin
+    lastLocationLat
+    lastLocationLon
+    lastLocationAt
+  }
+}
